@@ -20,7 +20,7 @@ export default {
 
                 // 仅处理新建 Issue (open)
                 if (action !== "open") {
-                    return new Response("Ignore: Not a new issue", { status: 200 });
+                    return new Response("Ignore: Not a new issue", {status: 200});
                 }
 
                 // --- 2. 构造飞书卡片消息 ---
@@ -76,12 +76,12 @@ export default {
                 }
 
                 if (!feishuWebhookUrl) {
-                    return new Response("Webhook URL not found", { status: 500 });
+                    return new Response("Webhook URL not found", {status: 500});
                 }
 
                 const resp = await fetch(feishuWebhookUrl, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: {"Content-Type": "application/json"},
                     body: JSON.stringify(feishuBody)
                 });
 
@@ -89,11 +89,57 @@ export default {
                 // 简单记录飞书的返回结果，方便调试
                 console.log("Feishu response:", respText);
 
-                return new Response("OK", { status: 200 });
+                // --- 4. 自动回复 GitCode Issue ---
+                const pathWithNamespace = project.path_with_namespace || '';
+                const issueIid = obj.iid || obj.id;
+
+                if (groupKey === "qinyong" && pathWithNamespace && issueIid && env.GITCODE_ACCOUNT_TOKEN) {
+
+                    const body = `👋 您好，欢迎向 **${project.name}** 提交 Issue！
+
+                        我们已收到您的反馈，感谢你对开源社区的支持。🎉
+                        
+                        📅 **处理时效：** 维护团队将在 **24 小时内** 查看并回复您的问题（工作日）。
+                        🔍 **自助查询：** 在等待期间，建议您先查阅以下资料，可能已有解决方案：
+                        - 📖 [DeepWiki](https://deepwiki.com/qianxiaoxixixi/MsInsightForEveryOne)
+                        - 📝 [贡献者指南](https://gitcode.com/Ascend/msinsight/blob/master/CONTRIBUTING.md)
+                        
+                        🚨 **紧急联系：** 如果您的问题非常紧急，可通过以下方式联系我们：
+                        - 📧 邮箱：[ liupengcheng8@huawei.com, liaoyan7@huawei.com ]
+                        - 💬 微信： <a href="https://gitcode.com/Ascend/msinsight/blob/master/docs/zh/user_guide/figures/readme/xiaozhushou.png" style="display:inline-flex">
+                                <img src="https://camo.githubusercontent.com/22bbaa8aaa1bd0d664b5374d133c565213636ae50831af284ef901724e420f8f/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f5765436861742d3037433136303f7374796c653d666f722d7468652d6261646765266c6f676f3d776563686174266c6f676f436f6c6f723d7768697465" data-canonical-src="./docs/zh/user_guide/figures/readme/xiaozhushou.png" style="max-width: 100%;">
+                            </a>
+                        
+                        请确保 Issue 描述清晰，包含复现步骤和日志，这将帮助我们更快定位问题。谢谢！`
+                    try {
+                        const [owner, repo] = pathWithNamespace.split('/');
+                        const gitcodeApiUrl = `https://gitcode.com/api/v5/repos/${owner}/${repo}/issues/${issueIid}/comments`;
+
+                        const gitcodeResp = await fetch(gitcodeApiUrl, {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": `Bearer ${env.GITCODE_ACCOUNT_TOKEN}`
+                            },
+                            body: JSON.stringify({
+                                // V5 API 的参数名通常直接是 body
+                                body: body
+                            })
+                        })
+
+                        const gitcodeRespText = await gitcodeResp.text();
+                        console.log("GitCode API response:", gitcodeRespText);
+                    } catch (gitcodeError) {
+                        console.error("GitCode API error:", gitcodeError.message);
+                        // 不影响主流程，继续返回成功
+                    }
+                }
+
+                return new Response("OK", {status: 200});
             } catch (e) {
-                return new Response("Error: " + e.message, { status: 500 });
+                return new Response("Error: " + e.message, {status: 500});
             }
         }
-        return new Response("Please use POST", { status: 405 });
+        return new Response("Please use POST", {status: 405});
     },
 };
