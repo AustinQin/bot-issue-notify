@@ -101,8 +101,8 @@ async function handleWebhook(data: GitCodeWebhookPayload, env: Env): Promise<Res
 async function handleScheduled(env: Env) {
 	const OWNER = "Ascend";
 	const REPO = "msinsight";
-	const RULES: Record<string, number> = { "usage": 2, "bug": 7, "feature": 30 };
-	const EXCLUDE_LABELS = ["roadmap", "doc"];
+	const RULES: Record<string, number> = { "usage": 2, "question": 2, "bug": 5, "document": 5, "installation": 5, "feature": 30 };
+	const EXCLUDE_LABELS = ["roadmap", "resolved"];
 
 	const today = new Date().getDay(); // 0-6, 0 is Sunday
 	const isFeatureDay = today === 1; // Monday for feature reminders
@@ -280,7 +280,7 @@ async function sendGroupedFeishuAlert(webhook: string, overdueList: OverdueItem[
 					tag: "note",
 					elements: [{
 						tag: "plain_text",
-						content: "💡 规则：Usage(2d), Bug(7d), Feature(30d)。请相关同学及时闭环。"
+						content: "💡 规则：Usage/Question(2d), Bug/Document/Installation(5d), Feature(30d)。请相关同学及时闭环。"
 					}]
 				}
 			]
