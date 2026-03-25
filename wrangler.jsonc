@@ -1,0 +1,8 @@
+{
+	"name": "bot-issue-notify",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-05-03",
+	"observability": {
+		"enabled": true,
+	},
+}
