@@ -48,14 +48,6 @@ interface OverdueItem {
 
 export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-		const url = new URL(request.url);
-
-		// Test backdoor: visit your-worker.dev/test-cron to trigger manually
-		if (url.pathname === "/test-cron") {
-			ctx.waitUntil(handleScheduled(env));
-			return new Response("Cron Logic Triggered!");
-		}
-
 		if (request.method === "POST") {
 			try {
 				const data: GitCodeWebhookPayload = await request.json();
