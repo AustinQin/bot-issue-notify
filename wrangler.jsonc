@@ -1,8 +1,16 @@
 {
-	"name": "bot-issue-notify",
+	"name": "gitcode-feishu",
 	"main": "src/index.ts",
 	"compatibility_date": "2025-05-03",
 	"observability": {
-		"enabled": true,
+		"enabled": true
 	},
+	/**
+	 * Environment Variables
+	 * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
+	 */
+	"vars": {
+		// "FEISHU_WEBHOOK": "your-webhook-url",
+		// "GITCODE_ACCOUNT_TOKEN": "your-token"
+	}
 }

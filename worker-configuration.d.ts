@@ -2,4 +2,6 @@
 
 // eslint-disable-next-line @typescript-eslint/no-empty-interface,@typescript-eslint/no-empty-object-type
 interface Env {
+	FEISHU_WEBHOOK: string;
+	GITCODE_ACCOUNT_TOKEN: string;
 }
