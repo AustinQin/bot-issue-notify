@@ -221,7 +221,7 @@ async function replyToGitCodeIssue(path: string, iid: number, projectName: strin
 
 🚨 **紧急联系：** 如果您的问题非常紧急，可通过以下方式联系我们：
 - 📧 邮箱：[ liupengcheng8@huawei.com, liaoyan7@huawei.com ]
-- 💬 微信： <a href="https://gitcode.com/Ascend/msinsight/blob/master/docs/zh/user_guide/figures/readme/xiaozhushou.png" style="display:inline-flex">
+- 💬 微信： <a href="https://gitcode.com/Ascend/msinsight/blob/master/docs/zh/user_guide/figures/readme/officialGroupChat.jpg" style="display:inline-flex">
         <img src="https://camo.githubusercontent.com/22bbaa8aaa1bd0d664b5374d133c565213636ae50831af284ef901724e420f8f/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f5765436861742d3037433136303f7374796c653d666f722d7468652d6261646765266c6f676f3d776563686174266c6f676f436f6c6f723d7768697465" data-canonical-src="./docs/zh/user_guide/figures/readme/xiaozhushou.png" style="max-width: 100%;">
     </a>
 
